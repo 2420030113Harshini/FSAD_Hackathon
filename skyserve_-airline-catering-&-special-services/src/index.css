@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0ea5e9; /* Sky Blue */
+  --color-secondary: #6366f1; /* Indigo */
+  --color-accent: #f43f5e; /* Rose */
+  --color-deep: #0f172a; /* Slate 900 */
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-500 font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
+  }
+  .dark body {
+    @apply bg-[#050505] text-slate-100;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%);
+  }
+}
+
+@utility glass {
+  @apply bg-white/40 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  .dark & {
+    @apply bg-slate-900/40 border-slate-700/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+}
+
+@utility glass-card {
+  @apply glass rounded-[2rem] transition-all duration-500;
+  &:hover {
+    @apply bg-white/60 border-white/40 -translate-y-1 shadow-[0_20px_40px_rgba(0,0,0,0.1)];
+  }
+  .dark &:hover {
+    @apply bg-slate-800/60 border-slate-600/40 shadow-[0_20px_40px_rgba(0,0,0,0.4)];
+  }
+}
+
+@utility neo-btn {
+  @apply relative overflow-hidden px-6 py-3 rounded-2xl font-bold transition-all duration-300;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.4);
+  &:hover {
+    @apply scale-105 -translate-y-0.5;
+    box-shadow: 0 15px 25px -5px rgba(14, 165, 233, 0.6);
+  }
+  &:active {
+    @apply scale-95 translate-y-0;
+  }
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
+

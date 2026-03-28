@@ -1,0 +1,5 @@
+{
+  "name": "SkyServe: Airline Catering & Special Services",
+  "description": "A comprehensive reservation system for airline passengers to pre-order meals and request special services, with an admin dashboard for airline staff to manage logistics and analytics.",
+  "requestFramePermissions": ["microphone"]
+}
